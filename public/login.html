@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In - SnipLink</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.5rem;
+            background: radial-gradient(circle at top, rgba(99,102,241,0.05) 0%, rgba(255,255,255,0) 100%);
+        }
+        .auth-card {
+            width: 100%;
+            max-width: 400px;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="card auth-card">
+            <div class="text-center mb-8">
+                <a href="/" class="logo justify-center mb-4">
+                    <i class="fa-solid fa-link"></i>
+                    <span>SnipLink</span>
+                </a>
+                <h2>Welcome back</h2>
+                <p class="mt-2 text-secondary">Log in to your account to continue</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label" for="email">Email address</label>
+                    <input type="email" id="email" class="form-control" required placeholder="you@example.com">
+                </div>
+                <div class="form-group mb-8">
+                    <label class="form-label" for="password">Password</label>
+                    <input type="password" id="password" class="form-control" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary w-full" id="loginBtn">
+                    Log in
+                </button>
+            </form>
+
+            <p class="text-center mt-8 text-secondary">
+                Don't have an account? <a href="/signup.html">Sign up</a>
+            </p>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="/js/main.js"></script>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('loginBtn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<div class="spinner"></div>';
+            btn.disabled = true;
+
+            try {
+                const res = await apiCall('/auth/login', 'POST', {
+                    email: document.getElementById('email').value,
+                    password: document.getElementById('password').value
+                });
+
+                if (res.token) {
+                    localStorage.setItem('token', res.token);
+                    localStorage.setItem('user', JSON.stringify(res.user));
+                    showToast('Login successful!', 'success');
+                    setTimeout(() => window.location.href = '/dashboard.html', 1000);
+                } else {
+                    showToast(res.message || 'Login failed', 'error');
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                }
+            } catch (err) {
+                showToast('An error occurred. Please try again.', 'error');
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

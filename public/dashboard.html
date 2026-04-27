@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SnipLink</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .premium-banner {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(245, 158, 11, 0.1) 100%);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: var(--radius-lg);
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .stat-card h4 {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .stat-card .value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-top: 0.5rem;
+            color: var(--text-primary);
+        }
+        
+        .shorten-box {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 2rem;
+        }
+        
+        .shorten-form {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .shorten-form {
+                flex-direction: column;
+            }
+        }
+        
+
+        
+        .analytics-panel {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 5rem;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-secondary);
+        }
+        
+        #qrcode-img {
+            max-width: 100%;
+            height: auto;
+            border-radius: var(--radius-md);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">
+                <i class="fa-solid fa-link"></i>
+                <span>SnipLink</span>
+            </a>
+            <div class="nav-links">
+                <span id="userName" class="nav-link"></span>
+                <button id="logoutBtn" class="btn btn-outline btn-sm">Log out</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mt-8 mb-8">
+
+
+        <!-- Stats -->
+        <div class="stat-cards">
+            <div class="stat-card">
+                <h4>Total Links</h4>
+                <div class="value" id="statTotalLinks">0</div>
+            </div>
+            <div class="stat-card">
+                <h4>Total Clicks</h4>
+                <div class="value" id="statTotalClicks">0</div>
+            </div>
+        </div>
+
+        <!-- Shorten Form -->
+        <div class="shorten-box">
+            <h3 class="mb-4">Create new link</h3>
+            <form id="shortenForm">
+                <div class="shorten-form">
+                    <input type="url" id="originalUrl" class="form-control" style="flex: 1;" placeholder="Paste your long URL here (https://...)" required>
+                    <button type="submit" class="btn btn-primary" id="shortenBtn">Shorten URL</button>
+                </div>
+                <div class="mt-4 pt-4 border-t border-dashed" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; border-color: var(--border-color);">
+                    <div>
+                        <label class="form-label" for="customAlias">Custom Alias</label>
+                        <input type="text" id="customAlias" class="form-control" placeholder="e.g., my-campaign">
+                    </div>
+                    <div>
+                        <label class="form-label" for="expiryDate">Expiry Date</label>
+                        <input type="date" id="expiryDate" class="form-control">
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Dashboard Layout -->
+        <div class="dashboard-layout">
+            <!-- Left: Links Table -->
+            <div>
+                <div class="flex justify-between items-center mb-4">
+                    <h3>Your Links</h3>
+                    <input type="text" id="searchInput" class="form-control" style="width: 250px;" placeholder="Search links...">
+                </div>
+                
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Short URL</th>
+                                <th>Original URL</th>
+                                <th>Clicks</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="linksTableBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Right: Analytics Panel -->
+            <div class="analytics-panel">
+                <h3 class="mb-4">Link Analytics</h3>
+                <div id="analyticsContent">
+                    <div class="empty-state">
+                        <i class="fa-solid fa-chart-pie mb-2" style="font-size: 2rem;"></i>
+                        <p>Select a link to view its performance</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- QR Code Modal -->
+    <div class="modal-backdrop" id="qrModal">
+        <div class="modal-content text-center">
+            <h3 class="mb-4">QR Code</h3>
+            <img id="qrcode-img" src="" alt="QR Code" class="mb-4 mx-auto block">
+            <p id="qr-short-url" class="mb-4 font-bold text-primary"></p>
+            <div class="flex justify-center gap-4">
+                <button class="btn btn-primary" id="downloadQrBtn">Download</button>
+                <button class="btn btn-outline" onclick="closeModal('qrModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="/js/main.js"></script>
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

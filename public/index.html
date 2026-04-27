@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnipLink - URL Shortener</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">
+                <i class="fa-solid fa-link"></i>
+                <span>SnipLink</span>
+            </a>
+            <div class="nav-links">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="/login.html" class="nav-link" id="nav-login">Log in</a>
+                <a href="/signup.html" class="btn btn-primary btn-sm" id="nav-signup">Sign up</a>
+                <a href="/dashboard.html" class="btn btn-primary btn-sm hidden" id="nav-dashboard">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Shorten your long URLs in <span class="text-gradient">seconds</span></h1>
+                <p>Create clean, memorable links, track clicks in real-time, and manage your URLs with our powerful platform built for modern teams.</p>
+                <div class="flex justify-center gap-4 mt-8">
+                    <a href="/signup.html" class="btn btn-primary">
+                        Get Started for Free <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#features" class="btn btn-outline">Learn more</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="features">
+            <div class="container">
+                <div class="text-center">
+                    <h2>Everything you need</h2>
+                    <p class="mt-2 text-secondary">Simple tools to help you manage your links effectively.</p>
+                </div>
+
+                <div class="features-grid">
+                    <!-- Feature 1 -->
+                    <div class="card card-hover">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <h3>Lightning Fast</h3>
+                        <p class="mt-2 text-secondary">Generate short URLs instantly. Our global infrastructure ensures
+                            your links redirect with zero delay.</p>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div class="card card-hover">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <h3>Advanced Analytics</h3>
+                        <p class="mt-2 text-secondary">Track who clicked your links, where they came from, and what
+                            devices they used in real-time.</p>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div class="card card-hover">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-gem"></i>
+                        </div>
+                        <h3>Custom Aliases</h3>
+                        <p class="mt-2 text-secondary">Create branded links that represent your business and build trust
+                            with your audience.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="container text-center mt-8 mb-8">
+        <p class="text-secondary">&copy; 2026 SnipLink. All rights reserved.</p>
+    </footer>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="/js/main.js"></script>
+    <script>
+        // Check auth status for nav updates
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('token')) {
+                document.getElementById('nav-login').classList.add('hidden');
+                document.getElementById('nav-signup').classList.add('hidden');
+                document.getElementById('nav-dashboard').classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+
+</html>
